@@ -1,0 +1,72 @@
+
+.typing-indicator {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 70%;
+  align-self: flex-start;
+
+  .message-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #9ca3af;
+    color: #fff;
+    font-size: 18px;
+  }
+
+  .message-content {
+    background-color: #e5e7eb;
+    color: #111;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .message-header {
+      display: flex;
+      justify-content: flex-start;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .typing-animation {
+      display: flex;
+      gap: 4px;
+      height: 8px;
+
+      .typing-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #2563eb;
+        border-radius: 50%;
+        animation: bounce 1.4s infinite ease-in-out;
+      }
+
+      .typing-dot:nth-child(1) {
+        animation-delay: 0s;
+      }
+
+      .typing-dot:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .typing-dot:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
