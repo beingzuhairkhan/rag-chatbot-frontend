@@ -4,7 +4,7 @@ import './styles/global.scss';
 
 function App() {
   const [sessionId, setSessionId] = useState('');
-
+ const [showNotice, setShowNotice] = useState(true);
   useEffect(() => {
     // Get or create session ID
     let storedSessionId = localStorage.getItem('chatSessionId');
@@ -13,6 +13,9 @@ function App() {
       localStorage.setItem('chatSessionId', storedSessionId);
     }
     setSessionId(storedSessionId);
+     const timer = setTimeout(() => setShowNotice(false), 20000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   const handleNewSession = () => {
@@ -34,12 +37,17 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1  > News Assistant</h1>
+        <h1 className='hd' > News Assistant</h1>
       
         <button onClick={handleNewSession} className="new-session-btn">
           New Session
         </button>
       </header>
+       {showNotice && (
+        <div className="notice">
+          ⚠️ Please wait, backend is deployed on Render and may take some time to start.
+        </div>
+      )}
 
       <main className="app-main">
         <ChatScreen sessionId={sessionId} />
