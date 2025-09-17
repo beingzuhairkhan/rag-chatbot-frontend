@@ -1,4 +1,4 @@
-
+Demo Video Link : https://drive.google.com/file/d/16G8gjup-pZ0vh1Szaz1LuLavyTUmIQa7/view
 
 # News Assistant Frontend
 
